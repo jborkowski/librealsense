@@ -36,6 +36,11 @@ set_target_properties( pyrealsense2
         FOLDER Library/Python
     )
 
+if(APPLE)
+    set_property(TARGET pyrealsense2 APPEND PROPERTY BUILD_RPATH "@loader_path" "@loader_path/.dylibs")
+    set_property(TARGET pyrealsense2 APPEND PROPERTY INSTALL_RPATH "@loader_path" "@loader_path/.dylibs")
+endif()
+
 set(RAW_RS
     pybackend.cpp
     pybackend_extras.h
@@ -59,6 +64,12 @@ if(UNIX)
         ../../src/libusb/enumerator-libusb.cpp
         ../../src/libusb/request-libusb.cpp
         ../../src/libusb/context-libusb.cpp
+    )
+endif()
+
+if(APPLE)
+    list(APPEND RAW_RS
+        ../../src/libusb/darwin-device-capture.cpp
     )
 endif()
 
